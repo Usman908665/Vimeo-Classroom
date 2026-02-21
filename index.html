@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vimeo Classroom - Secure P2P Video Meetings</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <span class="material-icons" style="font-size: 16px;">bolt</span>
+                </div>
+                Vimeo Classroom
+            </a>
+            <nav class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#stats">Performance</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <div class="auth-btns">
+                <a href="https://github.com/Usman908665/Vimeo-Classroom" class="btn btn-secondary">Star on Github</a>
+                <a href="meet.html" class="btn btn-primary" id="headerStartBtn">Start an Instant Meeting</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="container hero">
+            <div class="hero-content">
+                <h1 style="font-weight:400;" class="hero-title" style="font-weight: 400;">Make your Video Connections Easier with Vimeo</h1>
+                <p style="font-weight:400;" class="hero-subtitle" style="font-weight: 400;">Experience the future of private communication.
+                    Direct browser-to-browser video
+                    calls with zero server interception. Say hello to true privacy!</p>
+                <div class="cta-actions">
+                    <button style="font-weight:400;" class="btn btn-primary" id="startMeetingBtn"
+                        style="padding: 16px 32px; font-size: 16px; width: fit-content; font-weight: 400;">Start meeting
+                        now</button>
+
+                    <div style="font-weight:400;" class="input-row" style="display: flex; gap: 12px; align-items: center; font-weight: 400;">
+                        <div class="input-container"
+                            style="border: 1px solid var(--border); border-radius: var(--radius-full); padding: 4px 16px; display: flex; align-items: center; flex: 1; max-width: 250px;">
+                            <span class="material-icons"
+                                style="color: var(--text-gray); font-size: 18px;">keyboard</span>
+                            <input type="text" id="meetingCodeInput" placeholder="Enter code"
+                                style="border: none; outline: none; padding: 10px; font-size: 14px; width: 100%; font-weight: 400;">
+                        </div>
+                        <button style="font-weight:400;" class="btn btn-secondary" id="joinBtn" style="font-weight: 400;">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div style="font-weight:400;" class="hero-visual">
+                <div style="position: relative;">
+                    <img src="https://i.pinimg.com/1200x/a7/da/f4/a7daf42af63bafe7eea03af33f45b70c.jpg"
+                        class="mockup-main" alt="P2P Mesh Network Concept">
+                    <!-- <div class="floating-card">
+                        <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 12px;">
+                            <span class="material-icons" style="color: #34a853;">verified_user</span>
+                            <span style="font-size: 13px; font-weight: 600;">Encrypted & Private</span>
+                        </div> -->
+                        <!-- <div style="font-size: 12px; color: var(--text-gray); line-height: 1.4;">
+                            Media streams are encrypted and sent directly between participants.
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Proof -->
+        <section style="font-weight:400;" class="container social-proof">
+            <p class="section-label" style="font-weight: 400;">Built with state-of-the-art technology</p>
+            <div class="logo-grid">
+                <div class="tech-logo">
+                    <span class="material-icons" style="color: #61dafb; font-weight: 400;">javascript</span>
+                    <span style="font-weight: 400;">WebRTC</span>
+                </div>
+                <div class="tech-logo">
+                    <span class="material-icons" style="color: #3e863d; font-weight: 400;">lan</span>
+                    <span style="font-weight: 400;">PeerJS</span>
+                </div>
+                <div class="tech-logo">
+                    <span class="material-icons" style="color: #fbbc05; font-weight: 400;">security</span>
+                    <span style="font-weight: 400;">STUN/ICE</span>
+                </div>
+                <div class="tech-logo">
+                    <span class="material-icons" style="color: #ea4335; font-weight: 400;">html</span>
+                    <span style="font-weight: 400;">HTML5</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section style="font-weight:400;" id="stats" class="container stats">
+            <div class="stat-item">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Peer-to-Peer Mesh</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">0</div>
+                <div class="stat-label">Media servers used</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">E2EE</div>
+                <div class="stat-label">End-to-End Privacy</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value">24/7</div>
+                <div class="stat-label">Unlimited meeting time</div>
+            </div>
+        </section>
+
+        <!-- Flexible Solutions -->
+        <section style="font-weight:400;" id="features" class="container features-block">
+            <h2 style="font-size: clamp(24px, 4vw, 40px); margin-bottom: 60px; text-align: center; font-weight: 400;">
+                Powerful features
+                for private teams</h2>
+            <div class="two-col">
+                <div class="side-nav">
+                    <div class="side-nav-item active" data-target="p2p" style="font-weight: 400;">P2P Video Mesh</div>
+                    <div class="side-nav-item" data-target="signaling" style="font-weight: 400;">Instant Signaling</div>
+                    <div class="side-nav-item" data-target="privacy" style="font-weight: 400;">Privacy First</div>
+                    <div class="side-nav-item" data-target="browser" style="font-weight: 400;">Cross-Browser</div>
+                </div>
+                <div id="feature-content-box" class="feature-panel">
+                    <div id="feature-display-area">
+                        <h3 style="margin-bottom: 20px; font-weight: 400;">The Next-Gen Video Network</h3>
+                        <p style="color: var(--text-gray); margin-bottom: 30px; font-size: 16px; font-weight: 400;">Our
+                            application
+                            creates a direct link between you and your participants. Unlike Zoom or Google Meet, your
+                            video signal never goes through a central server, ensuring ultra-low latency.</p>
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <span class="material-icons"
+                                    style="color: var(--primary); margin-bottom: 12px;">speed</span>
+                                <h4 style="font-size: 14px; margin-bottom: 8px; font-weight: 400;">Low Latency</h4>
+                                <p style="font-size: 12px; color: var(--text-gray); font-weight: 400;">Direct paths mean
+                                    faster
+                                    communication.</p>
+                            </div>
+                            <div class="feature-card">
+                                <span class="material-icons"
+                                    style="color: var(--primary); margin-bottom: 12px;">lock</span>
+                                <h4 style="font-size: 14px; margin-bottom: 8px; font-weight: 400;">No Interception</h4>
+                                <p style="font-size: 12px; color: var(--text-gray); font-weight: 400;">Zero
+                                    server-to-server decryption.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Collaboration -->
+        <section style="font-weight:400;" class="container features-block" style="border-top: 1px solid var(--border);">
+            <div class="two-col">
+                <div style="flex: 1; width: 100%;">
+                    <div class="share-mockup">
+                        <div class="share-card">
+                            <h4 style="margin-bottom: 20px; font-weight: 400;">Ready to share?</h4>
+                            <div style="display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap;">
+                                <div
+                                    style="flex: 1; min-width: 150px; height: 44px; background: #f3f4f6; border-radius: 6px; display: flex; align-items: center; padding: 0 16px; font-size: 13px; color: #4b5563; font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                                    meet-clone.web.app/r/a1b-2c3</div>
+                                <div
+                                    style="width: 44px; height: 44px; background: #000; color: white; border-radius: 6px; display: flex; align-items: center; justify-content: center; cursor: pointer;">
+                                    <span class="material-icons" style="font-size: 18px;">share</span>
+                                </div>
+                            </div>
+                            <p style="font-size: 13px; color: var(--text-gray); font-weight: 400;">Anyone with this link
+                                can join
+                                instantly. No app download needed.</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="font-weight:400;" style="flex: 1;">
+                    <h2 style="font-size: clamp(24px, 4vw, 40px); margin-bottom: 24px; font-weight: 400;">Effortless
+                        instant connection
+                    </h2>
+                    <p style="color: var(--text-gray); margin-bottom: 40px; font-weight: 400;">Our signaling hub makes
+                        discovery simple.
+                        Just create a meeting, share the code, and let WebRTC handle the rest.</p>
+
+                    <div style="display: flex; gap: 32px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <div
+                                style="width: 40px; height: 40px; background: #eff6ff; color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                                <span class="material-icons">no_accounts</span>
+                            </div>
+                            <h4 style="margin-bottom: 8px; font-weight: 400;">No Accounts</h4>
+                            <p style="font-size: 13px; color: var(--text-gray); font-weight: 400;">Privacy starts with
+                                not needing to give
+                                us your email.</p>
+                        </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <div
+                                style="width: 40px; height: 40px; background: #eff6ff; color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px;">
+                                <span class="material-icons">public</span>
+                            </div>
+                            <h4 style="margin-bottom: 8px; font-weight: 400;">Global Signaling</h4>
+                            <p style="font-size: 13px; color: var(--text-gray); font-weight: 400;">Fast NAT traversal
+                                through Google's
+                                STUN infrastructure.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section style="font-weight:400;" id="pricing" class="pricing">
+            <div class="container">
+                <h2 style="font-size: clamp(24px, 4vw, 40px); margin-bottom: 16px; font-weight: 400;">Open, free, and
+                    community driven
+                </h2>
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <p style="font-weight: 400; color: var(--text-gray);">Standard</p>
+                        <div class="price-tag" style="font-weight: 400;">$0 <span
+                                style="font-size: 14px; font-weight: 400;">/forever</span></div>
+                        <ul style="font-weight: 400;">
+                            <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Unlimited
+                                meeting hours</li>
+                            <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Up to 50 mesh
+                                participants</li>
+                             <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Realtime Screen Sharing Options </li>
+                             <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Secure Video Confrences </li>
+                        </ul>
+                        <a href="meet.html"><button class="btn btn-secondary"
+                            style="width: 100%; border: 1px solid var(--border); font-weight: 400;">Get Started Now</button></a>
+                    </div>
+                    <div class="price-card featured">
+                        <div
+                            style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; display: inline-block; font-size: 12px; margin-bottom: 16px; font-weight: 400;">
+                            Verfied by Google</div>
+                        <p style="font-weight: 400;">Quran Wisdom Premium</p>
+                        <div class="price-tag" style="font-weight: 400;">$17 <span
+                                style="font-size: 14px; font-weight: 400;">/Mon</span>
+                        </div>
+                        <ul style="font-weight: 400;">
+                            <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Unlimited Meeting Hours</li>
+                            <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Unlimited Partcipants</li>
+                            <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Realtime Chatting with Participants</li>
+                            <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Add Partcipants Directly with Email</li>
+                             <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Realtime Screen Sharing Options</li>
+                        </ul>
+                        <button class="btn btn-primary"
+                            style="width: 100%; background: white; color: var(--primary); font-weight: 400; font-family: Google Sans;">Coming Soon</button>
+                    </div>
+                    <div class="price-card">
+                        <p style="font-weight: 400; color: var(--text-gray);">Quran Wisdom All-in-One Plan</p>
+                        <div class="price-tag" style="font-weight: 400;">$90 <span
+                                style="font-size: 14px; font-weight: 400;">/Billed Monthly</span>
+                        </div>
+                        <ul style="font-weight: 400;">
+                            <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Get Private Dedicated Server
+                            </li>
+                            <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Get our Free Software P2P Encrypted
+                            </li>
+                            <li><span class="material-icons" style="font-size: 16px;">check_circle</span> All features in Premium Plan
+                            </li>
+                                                        <li><span class="material-icons" style="font-size: 16px;">check_circle</span> Priority Email Support</li>
+                        </ul>
+                        <button class="btn btn-secondary"
+                            style="width: 100%; border: 1px solid var(--border); font-weight: 400;">Coming
+                            Soon</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section style="font-weight:400;" id="faq" class="container faq">
+            <h2 style="font-size: 28px; text-align: center; margin-bottom: 60px;">Things you probably wonder</h2>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Is my video stream kept on your servers?
+                    <span class="material-icons">expand_more</span>
+                </div>
+                <div class="faq-answer">
+                    No. We use WebRTC to establish a direct connection between your browser and other participants. We
+                    only provide the signaling service to help you find each other.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    Do I need to install any software or plugins?
+                    <span class="material-icons">expand_more</span>
+                </div>
+                <div class="faq-answer">
+                    No installation required. Our app works in any modern browser (Chrome, Firefox, Safari, Edge) using
+                    native web technologies.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    How many people can join a single meeting?
+                    <span class="material-icons">expand_more</span>
+                </div>
+                <div class="faq-answer">
+                    Since this is a full-mesh network, the limit depends on your hardware and bandwidth. Typically, it
+                    supports up to 50 participants smoothly on a desktop environment.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div style="font-weight:400;" class="container footer-content">
+            <div class="logo">Vimeo Classroom</div>
+            <p style="color: var(--text-gray); font-size: 14px;">© 2026 Vimeo Classroom. Powered by Quran Wisdom Academy.</p>
+            <div class="footer-links">
+                <a href="https://github.com/Usman908665/Vimeo-Classroom">View on Github</a>
+                <a href="meet.html">Try it For Free</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Use your existing logic here - I've preserved the IDs and structure
+        function startMeeting() {
+            const meetingId = Math.random().toString(36).substring(2, 5) + '-' +
+                Math.random().toString(36).substring(2, 6) + '-' +
+                Math.random().toString(36).substring(2, 5);
+            window.location.href = `meet.html?id=${meetingId}&host=true`;
+        }
+
+        document.getElementById('startMeetingBtn').addEventListener('click', startMeeting);
+        document.getElementById('headerStartBtn').addEventListener('click', startMeeting);
+
+        const joinBtn = document.getElementById('joinBtn');
+        const meetingCodeInput = document.getElementById('meetingCodeInput');
+
+        joinBtn.addEventListener('click', () => {
+            const code = meetingCodeInput.value.trim();
+            if (code) {
+                window.location.href = `meet.html?id=${code}`;
+            }
+        });
+
+        meetingCodeInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const code = meetingCodeInput.value.trim();
+                if (code) window.location.href = `meet.html?id=${code}`;
+            }
+        });
+
+        // Feature Switching Logic
+        const featureData = {
+            p2p: {
+                title: "The Next-Gen Video Network",
+                desc: "Our application creates a direct link between you and your participants. Unlike Zoom or Google Meet, your video signal never goes through a central server.",
+                highlights: [
+                    { icon: "speed", label: "Low Latency", text: "Direct paths mean faster communication." },
+                    { icon: "lock", label: "No Interception", text: "Zero server-to-server decryption." }
+                ]
+            },
+            signaling: {
+                title: "Instant Global Discovery",
+                desc: "We use a high-performance signaling layer to help you find your peers instantly, regardless of network complexity.",
+                highlights: [
+                    { icon: "bolt", label: "Fast Connect", text: "Join meetings in under 500ms." },
+                    { icon: "public", label: "Global Reach", text: "Works across any network topology." }
+                ]
+            },
+            privacy: {
+                title: "Privacy as a Foundation",
+                desc: "Your data is yours. By eliminating the central media server, we ensure that your conversations are never recorded or analyzed.",
+                highlights: [
+                    { icon: "shield", label: "No Tracking", text: "We don't collect meeting metadata." },
+                    { icon: "visibility_off", label: "Private Mesh", text: "Media stays on your devices." }
+                ]
+            },
+            browser: {
+                title: "Native Browser Experience",
+                desc: "Built on standard HTML5 and WebRTC APIs. No plugins, no downloads. Just open the link and you're in.",
+                highlights: [
+                    { icon: "devices", label: "Universal", text: "Works on Mobile, Tablet & Desktop." },
+                    { icon: "code", label: "Standardized", text: "Pure WebRTC implementation." }
+                ]
+            }
+        };
+
+        const sideNavItems = document.querySelectorAll('.side-nav-item');
+        const displayArea = document.getElementById('feature-display-area');
+
+        sideNavItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.getAttribute('data-target');
+                const data = featureData[target];
+
+                sideNavItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                displayArea.style.opacity = '0';
+                displayArea.style.transform = 'translateY(10px)';
+
+                setTimeout(() => {
+                    displayArea.innerHTML = `
+                        <h3 style="margin-bottom: 20px;">${data.title}</h3>
+                        <p style="color: var(--text-gray); margin-bottom: 30px; font-size: 16px;">${data.desc}</p>
+                        <div class="feature-grid">
+                            ${data.highlights.map(h => `
+                                <div class="feature-card">
+                                    <span class="material-icons" style="color: var(--primary); margin-bottom: 12px;">${h.icon}</span>
+                                    <h4 style="font-size: 14px; margin-bottom: 8px;">${h.label}</h4>
+                                    <p style="font-size: 12px; color: var(--text-gray);">${h.text}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    displayArea.style.opacity = '1';
+                    displayArea.style.transform = 'translateY(0)';
+                }, 200);
+            });
+        });
+
+        displayArea.style.transition = 'all 0.3s ease';
+
+        document.querySelectorAll('.faq-question').forEach(q => {
+            q.addEventListener('click', () => {
+                const answer = q.nextElementSibling;
+                const icon = q.querySelector('.material-icons');
+                const isOpen = answer.style.display === 'block';
+                answer.style.display = isOpen ? 'none' : 'block';
+                icon.textContent = isOpen ? 'expand_more' : 'expand_less';
+            });
+        });
+    </script>
+</body>
+
+</html>

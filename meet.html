@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meeting | Google Meet Clone</title>
+    <link rel="stylesheet" href="meet.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+</head>
+
+<body>
+    <div class="meeting-container">
+        <!-- Main Content Grid -->
+        <main class="video-grid" id="videoGrid">
+            <!-- Local video always comes first -->
+            <div class="video-wrapper" id="localVideoContainer">
+                <video id="localVideo" autoplay muted playsinline></video>
+                <div class="peer-name">You (Waiting for others...)</div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation Bar -->
+        <footer class="controls-bar">
+            <!-- Left Side: Meeting Details -->
+            <div class="meeting-details">
+                <span id="meetingIdDisplay" style="font-size: 16px; font-weight: 500;"></span>
+            </div>
+
+            <!-- Center: Controls -->
+            <div style="display: flex;">
+                <button class="control-btn" id="micBtn" title="Toggle Microphone">
+                    <span class="material-icons">mic</span>
+                </button>
+                <button class="control-btn" id="cameraBtn" title="Toggle Camera">
+                    <span class="material-icons">videocam</span>
+                </button>
+                <button class="control-btn" id="shareBtn" title="Share Screen">
+                    <span class="material-icons">present_to_all</span>
+                </button>
+                <button class="control-btn end-call" id="leaveBtn" title="Leave Meeting">
+                    <span class="material-icons">call_end</span>
+                </button>
+            </div>
+
+            <!-- Right Side: Secondary Actions -->
+            <div class="secondary-controls">
+                <span class="material-icons">info</span>
+                <span class="material-icons">forum</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script to handle connectivity will be in script.js -->
+    <script src="script.js"></script>
+</body>
+
+</html>

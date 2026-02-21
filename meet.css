@@ -1,0 +1,175 @@
+:root {
+    --bg-dark: #202124;
+    --bg-surface: #3c4043;
+    --text-main: #e8eaed;
+    --text-dim: #9aa0a6;
+    --primary: #8ab4f8;
+    --error: #ea4335;
+    --radius: 8px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.meeting-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Video Grid */
+.video-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 12px;
+    padding: 12px;
+    align-content: center;
+    background: #202124;
+}
+
+.video-wrapper {
+    position: relative;
+    background: #3c4043;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotateY(180deg);
+}
+
+.peer-name {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: blur(4px);
+    z-index: 10;
+}
+
+/* Controls Bar */
+.controls-bar {
+    height: 80px;
+    background: #202124;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.meeting-details {
+    color: white;
+}
+
+.control-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-surface);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+    transition: var(--transition);
+    margin: 0 6px;
+}
+
+.control-btn:hover {
+    background: #4a4e51;
+}
+
+.control-btn.active {
+    background: var(--error);
+    border-color: var(--error);
+}
+
+.control-btn.active:hover {
+    background: #d93025;
+}
+
+.end-call {
+    background: var(--error);
+    width: 64px;
+    border-radius: 32px;
+}
+
+.end-call:hover {
+    background: #d93025;
+}
+
+.control-btn span {
+    font-size: 22px;
+}
+
+/* Secondary Actions */
+.secondary-controls {
+    display: flex;
+    gap: 16px;
+    color: var(--text-dim);
+}
+
+.secondary-controls span {
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.secondary-controls span:hover {
+    color: white;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.video-wrapper {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@media (max-width: 600px) {
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .controls-bar {
+        padding: 0 12px;
+    }
+
+    .meeting-details {
+        display: none;
+    }
+}
